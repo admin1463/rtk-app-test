@@ -183,6 +183,7 @@
     'Primært efter alder, niveau og dage.': 'Mainly by age, level and days.',
     'Voksen og helt ny, eller 60+ og vil spille i dagtimerne?': 'Adult beginner, or 60+ and want to play during the daytime?',
     '2. Kontakt': '2. Contact',
+    'Gemt.': 'Saved.', 'Det blev ikke gemt. Prøv igen.': 'It was not saved. Please try again.',
     'Når du har skrevet jer op, får du et tilmeldingsnummer og linket til depositum i ForeningLet.': 'When you have signed up, you get a registration number and the link to the deposit in ForeningLet.',
     'Primært efter alder, niveau og de dage I kan. Alle får svar senest 15. december.': 'Mainly by age, level and the days you can play. Everyone gets an answer by 15 December.',
     // Formularen
@@ -196,7 +197,7 @@
       'On Wednesdays Junior trains between 3 and 5.30 pm, Junior+ between 3 and 7 pm and adults between 5 and 7 pm. On Saturdays we train between 9 am and 1 pm. Which teams train on Saturdays depends on the registrations. You get the exact time together with your place. Choose both days for each player if you can, as it improves the chance of getting a place.',
     'Videre': 'Next',
     '2. Kontakt og frivillighed': '2. Contact and volunteering',
-    'Dit navn (forælder eller den, der skriver op)': 'Your name (parent or the person signing up)',
+    'Dit navn (forælder eller den, der tilmelder)': 'Your name (parent or the person signing up)',
     'Mobil': 'Mobile', 'Er I medlem af RTK?': 'Are you a member of RTK?',
     'Ja': 'Yes', 'Nej': 'No', 'Ved ikke': 'Don\'t know',
     'Hvordan kan I give en hånd, hvis I får plads?': 'How could you lend a hand if you get a place?',

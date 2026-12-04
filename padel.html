@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="f16fd9291385">
+<meta name="rtk-version" content="2d7f81c678e7">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -421,7 +421,7 @@ html:not(.aaben) .efter{display:none!important}
 
     <div data-trin="2" hidden>
       <h3>2. Kontakt</h3>
-      <label class="lb" for="kNavn" id="kNavnLb">Dit navn (forælder eller den, der skriver op)</label><input type="text" id="kNavn" autocomplete="name">
+      <label class="lb" for="kNavn" id="kNavnLb">Dit navn (forælder eller den, der tilmelder)</label><input type="text" id="kNavn" autocomplete="name">
       <div class="pv-to2">
         <div><label class="lb" for="kMail">Mail</label><input type="email" id="kMail" autocomplete="email" placeholder="navn@eksempel.dk"></div>
         <div><label class="lb" for="kMobil">Mobil</label><input type="tel" id="kMobil" autocomplete="tel" placeholder="20 00 00 00"></div>
@@ -446,6 +446,8 @@ html:not(.aaben) .efter{display:none!important}
       <a class="knap" id="betal" href="#" target="_blank" rel="noopener">Betal i ForeningLet</a>
       <div class="graa" style="font-size:14px;margin-top:10px">Det tager et minut. Skriv navn, mail, mobil og tilmeldingsnummeret. Linket står også i den mail, du får.</div>
       <div class="pv-nu" id="nuBoks"><b>Det sker nu</b><ul><li><b>10. december</b> lukker forhåndstilmeldingen, og vi sætter holdene.</li><li><b>Senest 15. december</b> får I svar. Får I plads, får I det præcise tidspunkt og har to dage til at betale første kvartal i ForeningLet. Depositummet trækkes fra. Er I ikke medlemmer, melder I jer ind i ForeningLet samtidig.</li><li><b>Får I ikke plads</b>, får I depositummet tilbage senest to uger efter svaret og kan komme på venteliste.</li><li><b>Siger I nej</b> til en plads på en dag, I har valgt, beholder klubben depositummet.</li></ul></div>
+      <!-- Camps spørges der om her, efter tilmeldingen er sendt (Lars 4. december 2026 kl. 14.18) -->
+      <div id="campsBoks" style="margin-top:16px"><label class="pv-cb"><input type="checkbox" id="tCamps"><span>Fortæl mig om camps og andre tilbud, hvis der ikke er plads</span></label><div class="graa" id="campsOk" style="font-size:13px;min-height:18px" aria-live="polite"></div></div>
       <div class="pv-test" id="testnote" hidden>Arrangementet i ForeningLet er ikke oprettet endnu. Du får linket på mail, så snart det er klar.</div>
     </div>
   </form>
@@ -704,7 +706,7 @@ html:not(.aaben) .efter{display:none!important}
 <script src="konfig.js?v=869b7a78d104"></script>
 <script>window.RTK_SPROG_STANDARD = 'da';</script>
 <script src="sprog.js?v=889007325426"></script>
-<script src="padel_en.js?v=b5f102d98d6b"></script>
+<script src="padel_en.js?v=a338b62639e7"></script>
 <script>
 // Sproget (sprog.js) og små ord, der sættes sammen med navne (12. november 2026)
 window.sprogNu = function () { return (window.RTK_SPROG && window.RTK_SPROG.sprog) || 'da'; };
@@ -948,7 +950,7 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
   document.getElementById('hvem').addEventListener('change', function () {
     var v = valgt('hvem')[0];
     if (v === 'begge' && liste.children.length < 2) nySpiller();
-    document.getElementById('kNavnLb').textContent = v === 'mig' ? 'Dit navn' : 'Dit navn (forælder eller den, der skriver op)';
+    document.getElementById('kNavnLb').textContent = v === 'mig' ? 'Dit navn' : 'Dit navn (forælder eller den, der tilmelder)';
   });
 
   form.addEventListener('click', function (e) {
@@ -1012,7 +1014,19 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
     document.getElementById('testnote').hidden = !(betaling && !svar.betal);
     if (il.length) document.getElementById('takT').innerHTML += (vl.length ? '<br>' : ' ') + 'På den liste er der intet at betale, og du binder dig ikke. Vi skriver til dig, når vi starter initiativet, eller hvis der bliver plads på et hold, du kan passe ind i. Du bestemmer selv, om du vil blive stående på listen eller af den. Har du spørgsmål eller vil af listen, så <a href="#skriv">skriv til os</a>.';
     window.__venteliste = data;
+    campsNr = nr; campsMail = mail; document.getElementById('tCamps').checked = false; document.getElementById('campsOk').textContent = '';
+    document.getElementById('campsBoks').hidden = !betaling;
     vis(3);
+  });
+
+  // Camps-fluebenet på takkesiden gemmes på tilmeldingen med nummer og mail (Lars 4. december 2026 kl. 14.18)
+  var campsNr = '', campsMail = '';
+  document.getElementById('tCamps').addEventListener('change', async function () {
+    var cb = this, ok = document.getElementById('campsOk'), oensket = cb.checked;
+    cb.disabled = true; ok.textContent = '';
+    try { await motor('ventelisteCamps', { nr: campsNr, mail: campsMail, camps: oensket, sprog: sprogNu() }, nyId()); ok.textContent = 'Gemt.'; }
+    catch (err) { cb.checked = !oensket; ok.textContent = 'Det blev ikke gemt. Prøv igen.'; }
+    cb.disabled = false;
   });
 
   document.getElementById('kopi').addEventListener('click', function () {
