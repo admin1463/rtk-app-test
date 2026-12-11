@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="5f2812211205">
+<meta name="rtk-version" content="7f4281ff15a2">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -185,7 +185,7 @@ html:not(.aaben) .efter{display:none!important}
 /* Interesselisten: spillerne med alder og erfaring (Lars 11. december 2026) */
 .pv-form fieldset.pv-ispil{border:0;padding:0;margin:22px 0 6px}.pv-ispil legend{padding:0;margin-bottom:4px}
 .pv-bsp{border-top:1px solid var(--line2);padding-top:10px;margin-top:10px}.pv-bsp:first-child{border-top:0;padding-top:0;margin-top:0}
-.pv-bsp .pv-to2>div{min-width:0}.pv-bsp .pv-fjern{background:none;border:0;padding:0;margin-top:6px;color:var(--teal);font-size:14px;text-decoration:underline;cursor:pointer;font-family:inherit}
+.pv-bsp .pv-to2>div{min-width:0}.pv-bsp h4{margin:0 0 2px;font-size:15px}.pv-bsp .pv-fjern{background:none;border:0;padding:0;margin-top:6px;color:var(--teal);font-size:14px;text-decoration:underline;cursor:pointer;font-family:inherit}
 .pv-tilfoej{background:none;border:0;padding:0;margin-top:14px;color:var(--pink);font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
 .pv-cb{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:15px;line-height:1.4;font-weight:500;cursor:pointer}
 /* rtk.css giver alle input min-height 50px og padding. Det skubbede boksen ned under teksten (Lars 12. november 2026) */
@@ -398,7 +398,7 @@ html:not(.aaben) .efter{display:none!important}
       <label class="lb" for="bNavn">Dit navn</label><input type="text" id="bNavn" autocomplete="name">
       <label class="lb" for="bMail">Mail</label><input type="email" id="bMail" autocomplete="email" placeholder="navn@eksempel.dk">
       <fieldset class="pv-ispil"><legend class="lb">Hvem er interesseret i at spille?</legend>
-        <div class="graa" style="font-size:13px;margin-bottom:8px">Én linje pr. spiller: hvem, alder og om de har prøvet padel. Det bruger vi til at se, hvilke hold der er brug for.</div>
+        <div class="graa" style="font-size:13px;margin-bottom:8px">Skriv alder og padelniveau for hver, der vil spille. Det bruger vi til at se, hvilke hold der er brug for.</div>
         <div id="bSpillere"></div>
         <button type="button" class="pv-tilfoej" id="bTilfoej">+ Tilføj en spiller mere</button>
       </fieldset>
@@ -720,7 +720,7 @@ html:not(.aaben) .efter{display:none!important}
 <script src="konfig.js?v=869b7a78d104"></script>
 <script>window.RTK_SPROG_STANDARD = 'da';</script>
 <script src="sprog.js?v=889007325426"></script>
-<script src="padel_en.js?v=73ca9fb7bf90"></script>
+<script src="padel_en.js?v=6160fa6a26c8"></script>
 <script>
 // Sproget (sprog.js) og små ord, der sættes sammen med navne (12. november 2026)
 window.sprogNu = function () { return (window.RTK_SPROG && window.RTK_SPROG.sprog) || 'da'; };
@@ -1123,15 +1123,17 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
 
   // Interesselisten (Lars 11. december 2026). Før: besked, når forhåndstilmeldingen åbner (12. november 2026)
   var bform = document.getElementById('bform'), bId = nyId();
-  // Spillerne på interesselisten: ét felt pr. spiller med hvem, alder og erfaring, højst 8 (Lars 11. december 2026 kl. 9.34)
+  // Spillerne på interesselisten: Spiller 1, Spiller 2 osv. med alder og padelniveau, uden navn, højst 8 (Lars 11. december 2026 kl. 12.06)
   var bSp = document.getElementById('bSpillere'), bN = 0;
+  function bNumre() { Array.prototype.forEach.call(bSp.querySelectorAll('[data-nr]'), function (h, i) { h.textContent = 'Spiller ' + (i + 1); }); }
   function bTilfoej() {
     bN++;
     var d = document.createElement('div'); d.className = 'pv-bsp';
-    d.innerHTML = '<label class="lb" for="bSp' + bN + '">Spiller</label><input type="text" maxlength="120" id="bSp' + bN + '" data-f="spiller" placeholder="' + (bSp.children.length ? 'Fx mig selv, 42 år, spiller jævnligt' : 'Fx Emma, 9 år, har aldrig prøvet padel') + '">' +
+    d.innerHTML = '<h4 data-nr></h4><div class="pv-to2"><div><label class="lb" for="bAlder' + bN + '">Alder</label><input type="number" inputmode="numeric" min="3" max="99" id="bAlder' + bN + '" data-f="alder" placeholder="År"></div>' +
+      '<div><label class="lb" for="bErf' + bN + '">Padelniveau</label><select id="bErf' + bN + '" data-f="erf"><option value="">Vælg</option><option value="0">Aldrig prøvet</option><option value="1">Prøvet lidt</option><option value="2">Spiller jævnligt</option></select></div></div>' +
       (bSp.children.length ? '<button type="button" class="pv-fjern">Fjern</button>' : '');
-    bSp.appendChild(d);
-    var fj = d.querySelector('.pv-fjern'); if (fj) fj.addEventListener('click', function () { d.remove(); document.getElementById('bTilfoej').hidden = false; });
+    bSp.appendChild(d); bNumre();
+    var fj = d.querySelector('.pv-fjern'); if (fj) fj.addEventListener('click', function () { d.remove(); bNumre(); document.getElementById('bTilfoej').hidden = false; });
     document.getElementById('bTilfoej').hidden = bSp.children.length >= 8;
   }
   bTilfoej();
@@ -1142,12 +1144,13 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
     var f = document.getElementById('bfejl'), g = function (id) { return document.getElementById(id).value.trim(); };
     if (g('bNavn').length < 2) { f.textContent = 'Skriv dit navn.'; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('bMail'))) { f.textContent = 'Skriv en mail, vi kan sende nyhederne til.'; return; }
-    var bsp = Array.prototype.map.call(document.querySelectorAll('#bSpillere [data-f=spiller]'), function (x) { return x.value.trim(); }).filter(function (x) { return x; });
-    if (!bsp.length) { f.textContent = 'Skriv, hvem der vil spille, og alderen.'; return; }
+    var bsp = Array.prototype.map.call(document.querySelectorAll('#bSpillere .pv-bsp'), function (r) { return { alder: r.querySelector('[data-f=alder]').value.trim(), erfaring: r.querySelector('[data-f=erf]').value }; });
+    if (bsp.some(function (x) { return !/^\d{1,2}$/.test(x.alder) || +x.alder < 3; })) { f.textContent = 'Skriv alderen på hver spiller i hele år.'; return; }
+    if (bsp.some(function (x) { return x.erfaring === ''; })) { f.textContent = 'Vælg padelniveau for hver spiller.'; return; }
     if (!document.getElementById('bNyheder').checked) { f.textContent = 'Sæt flueben ved, at vi må sende dig nyheder om padel.'; return; }
     if (!document.getElementById('bPrivat').checked) { f.textContent = 'Sæt flueben ved, at du har læst, hvordan RTK bruger oplysningerne.'; return; }
     f.textContent = '';
-    window.__besked = { navn: g('bNavn'), mail: g('bMail'), spillere: bsp, kommentar: g('bKommentar'), nyheder: true, privat: true, kilde: kilde, web: document.getElementById('bWeb').value };
+    window.__besked = { navn: g('bNavn'), mail: g('bMail'), spillere: bsp.map(function (x) { return { alder: +x.alder, erfaring: +x.erfaring }; }), kommentar: g('bKommentar'), nyheder: true, privat: true, kilde: kilde, web: document.getElementById('bWeb').value };
     knap.disabled = true; knap.textContent = 'Sender …';
     window.__besked.sprog = sprogNu();
     try { await motor('beskedNy', window.__besked, bId); }
