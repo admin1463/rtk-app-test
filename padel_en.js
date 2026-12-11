@@ -27,8 +27,20 @@
     'Vi starter holdene onsdag 10. februar 2027. I januar holder vi åbent hus hos PadelPit, hvor hele familien kan prøve padel helt uforpligtende. Skriv dig op her, så får du nyheder fra os om åbent hus, holdene og tilmeldingen.':
       'The teams start on Wednesday 10 February 2027. In January we hold open house at PadelPit, where the whole family can try padel with no commitment. Sign up here and we will send you news about the open house, the teams and sign-up.',
     'Få nyheder om padel i RTK': 'Get news about padel at RTK',
-    'Skriv dit navn og din mail. Så skriver vi til dig, når der er nyt, blandt andet når du kan melde dig til åbent hus i januar, og når tilmeldingen til holdene åbner. Det er gratis, og du binder dig ikke.':
-      'Enter your name and email. We will write to you when there is news, for example when you can sign up for the open house in January and when sign-up for the teams opens. It is free, and you are not committing to anything.',
+    'Det er gratis, og I binder jer ikke. Alder og erfaring bruger vi til at se, hvilke hold der er brug for.': 'It is free, and you are not committing to anything. We use age and experience to see which teams are needed.',
+    'Dit navn': 'Your name',
+    'Hvem vil spille?': 'Who wants to play?',
+    'Skriv alderen på hver, der vil spille, fx et barn på 9 og dig selv på 42.': 'Enter the age of everyone who wants to play, e.g. a child of 9 and yourself at 42.',
+    'Alder': 'Age', 'År': 'Years',
+    'Har prøvet padel?': 'Tried padel?',
+    'Kommentar (valgfrit)': 'Comment (optional)',
+    'Fx hvilke dage der passer jer, eller at du er 60+ og helst vil spille i dagtimerne': 'E.g. which days suit you, or that you are 60+ and prefer to play during the day',
+    'Skriv en mail, vi kan sende nyhederne til.': 'Enter an email we can send the news to.',
+    'Skriv alderen på hver spiller i hele år.': 'Enter the age of each player in whole years.',
+    'Vælg, hvor meget hver spiller har prøvet padel.': 'Choose how much each player has tried padel.',
+    'Er du voksen og ikke der endnu, så skriv dig på': 'If you are an adult and not there yet, put your name on the',
+    '. Vi vil gerne starte et tilbud til voksne nybegyndere, og bliver vi nok, starter vi det. Det koster ikke noget at stå på listen, og du binder dig ikke.': '. We would like to start an offer for adult beginners, and if there are enough of us, we will. It costs nothing to be on the list, and you are not committing to anything.',
+    ', og skriv i kommentaren, at du gerne vil spille i dagtimerne. Bliver vi nok, starter vi det, og du hører fra os først. Det koster ikke noget at stå på listen, og du binder dig ikke.': ' and write in the comment that you would like to play during the day. If there are enough of us, we will start it, and you will hear from us first. It costs nothing to be on the list, and you are not committing to anything.',
     'Ja tak, I må sende mig nyheder og opdateringer fra RTK om padel': 'Yes please, you may send me news and updates from RTK about padel',
     'Skriv mig op': 'Sign me up',
     'Sæt flueben ved, at vi må sende dig nyheder om padel.': 'Tick the box to let us send you news about padel.',
@@ -36,7 +48,7 @@
     '. Vi skriver til dig, når der er nyt, blandt andet når du kan melde dig til åbent hus i januar.': '. We will write to you when there is news, for example when you can sign up for the open house in January.',
     'Tilmeldingen til holdene åbner igen i januar, og holdene starter onsdag 10. februar 2027. Skriv dig på': 'Sign-up for the teams opens again in January, and the teams start on Wednesday 10 February 2027. Put your name on the',
     'interesselisten': 'interest list',
-    ', så får du besked, når tilmeldingen åbner, og når du kan melde dig til åbent hus i januar. Listerne uden depositum for voksne nybegyndere og Seniorpadel (60+) er åbne allerede nu.': ' and we will let you know when sign-up opens and when you can sign up for the open house in January. The lists without a deposit for adult beginners and Senior padel (60+) are open now.',
+    ', så får du besked, når tilmeldingen åbner, og når du kan melde dig til åbent hus i januar. Alle kan skrive sig på, børn, unge, voksne, nybegyndere og seniorer.': ' and we will let you know when sign-up opens and when you can sign up for the open house in January. Everyone can sign up: children, young people, adults, beginners and seniors.',
     'Padel hele året.': 'Padel all year.',
     'Sammen.': 'Together.',
     'Træning hver uge med trænere, gode makkere og masser af grin. Indendørs hos PadelPit i Roskilde og om sommeren også ude på klubbens baner i Darup ved Dyrskuepladsen. For børn, unge og voksne.':
@@ -117,8 +129,8 @@
     'Onsdag mellem 17 og 19': 'Wednesdays 5 to 7 pm',
     'Træner med hver anden gang. De andre gange spiller I frit, fx americano med skiftende makkere. Sådan kan de fleste voksne bedst lide at spille padel.':
       'Coach at every other session. At the other sessions you play freely, e.g. americano with rotating partners. That is how most adults like to play padel.',
-    'Kræver padelniveau 1,5: du kender reglerne og grundslagene, kan serve og kan holde bolden i gang over nettet mindst fem gange med en makker i normalt tempo. Er du ikke der endnu, så se':
-      'Requires padel level 1.5: you know the rules and the basic shots, can serve and can keep a rally going over the net at least five times with a partner at normal pace. If you are not there yet, see',
+    'Kræver padelniveau 1,5: du kender reglerne og grundslagene, kan serve og kan holde bolden i gang over nettet mindst fem gange med en makker i normalt tempo. Er du ikke der endnu, så skriv dig på':
+      'Requires padel level 1.5: you know the rules and the basic shots, can serve and can keep a rally going over the net at least five times with a partner at normal pace. If you are not there yet, put your name on the',
     'listen for nybegyndere': 'the list for beginners',
     'Lørdagshold, hvis der er interesse': 'Saturday team if there is enough interest',
     'Træningsafgiften betales pr. kalenderkvartal i ForeningLet, klubbens medlems- og betalingssystem. Man binder sig for et halvt år ad gangen. Første periode er februar til juni 2027. Vil du stoppe 30. juni, skal du sige op senest 31. marts. Derefter kan du opsige til udgangen af et kvartal med mindst 3 måneders varsel. Vi starter 10. februar, så i første kvartal betaler I kun for den del af kvartalet, I spiller. Når I får tildelt en plads, har I to dage til at betale. Ellers går pladsen videre til en anden på listen.':
