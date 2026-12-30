@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="73f166c0e212">
+<meta name="rtk-version" content="a148e1407fcc">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -325,7 +325,12 @@ html:not(.aaben) .efter{display:none!important}
  .pv-tilm{padding-top:44px}
  .pv-ah{padding-top:44px}
  .pv-ah .pv-to{display:flex;flex-direction:column;gap:0}
- .pv-ah .pv-form{margin-top:18px}
+ .pv-ah .pv-form{margin-top:18px;order:2}
+ .pv-ah-v{display:contents}
+ .pv-ah-v>*{order:1}
+ .pv-ah-v>p{margin-top:0;margin-bottom:0}
+ .pv-ah-v>.pv-ah-resten{order:3;margin:22px 0 0}
+ .pv-ah-v>.pv-ah-kendt{order:4;margin-top:14px}
  .pv-ah-dage,.pv-ah-komgaa{display:none}
  /* På telefonen står knappen til åbent hus og linket til interesselisten lige under den lille overskrift og før "Padel hele året", så de er med på første skærmbillede (Lars 30. december 2026 kl. 8.11) */
  .pv-hero .w{display:flex;flex-direction:column;align-items:flex-start}
@@ -427,7 +432,9 @@ html:not(.aaben) .efter{display:none!important}
   <div class="pv-ah-v">
     <div class="kick">Åbent hus i januar</div>
     <h2>Kom og prøv padel</h2>
-    <p class="graa">Tre lørdage hos PadelPit på Københavnsvej 136B, midt i Roskilde. Vi skal spille. Trænerne sætter kampe, øvelser og sjove spil i gang, og vi tilrettelægger det hele efter dem, der dukker op, så alle kan være med, uanset alder og niveau. Vi fortæller også gerne om holdene, der starter 10. februar. Det er gratis, og I kan låne padelbat og bolde.</p>
+    <!-- Kort tekst før formularen. Resten og boksen om interesselisten står under formularen på telefonen (Lars 30. december 2026 kl. 8.20) -->
+    <p class="graa">Tre lørdage hos PadelPit på Københavnsvej 136B, midt i Roskilde. Vi skal spille, og alle kan være med. Det er gratis.</p>
+    <p class="graa pv-ah-resten">Trænerne sætter kampe, øvelser og sjove spil i gang, og vi tilrettelægger det hele efter dem, der dukker op, uanset alder og niveau. Vi fortæller også gerne om holdene, der starter 10. februar. I kan låne padelbat og bolde.</p>
     <div class="pv-ah-kendt"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E6B45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Står du allerede på interesselisten?</b> <span>Så skal du ikke skrive dig op igen. Vælg bare dag og tid her med samme mail.</span></div></div>
     <div class="pv-ah-dage" id="ahDage3"><div data-dag="0109"><i>Lørdag</i><b>9. januar</b></div><div data-dag="0116"><i>Lørdag</i><b>16. januar</b></div><div data-dag="0123"><i>Lørdag</i><b>23. januar</b></div></div>
     <p class="graa pv-ah-komgaa">Alle dage kl. 9 til 13. Kom, når det passer jer, og bliv så længe I har lyst.</p>
@@ -811,7 +818,7 @@ html:not(.aaben) .efter{display:none!important}
 <script src="konfig.js?v=869b7a78d104"></script>
 <script>window.RTK_SPROG_STANDARD = 'da';</script>
 <script src="sprog.js?v=889007325426"></script>
-<script src="padel_en.js?v=62b7c894bac0"></script>
+<script src="padel_en.js?v=53795886a68a"></script>
 <script>
 // Sproget (sprog.js) og små ord, der sættes sammen med navne (12. november 2026)
 window.sprogNu = function () { return (window.RTK_SPROG && window.RTK_SPROG.sprog) || 'da'; };
