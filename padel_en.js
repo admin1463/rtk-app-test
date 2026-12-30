@@ -28,8 +28,8 @@
     'Gratis og uforpligtende · Holdene starter 10. februar': 'Free and no commitment · Teams start 10 February',
     'Åbent hus i januar': 'Open house in January',
     'Kom og prøv padel': 'Come and try padel',
-    'Tre lørdage hos PadelPit på Københavnsvej 136B, midt i Roskilde. Vi skal spille, og alle kan være med. Det er gratis.':
-      'Three Saturdays at PadelPit, Københavnsvej 136B, in the centre of Roskilde. We are going to play, and everyone can join in. It is free.',
+    'Tre lørdage hos PadelPit på Københavnsvej 136B, midt i Roskilde. Det er gratis, og alle kan være med.':
+      'Three Saturdays at PadelPit, Københavnsvej 136B, in the centre of Roskilde. It is free, and everyone can join in.',
     'Trænerne sætter kampe, øvelser og sjove spil i gang, og vi tilrettelægger det hele efter dem, der dukker op, uanset alder og niveau. Vi fortæller også gerne om holdene, der starter 10. februar. I kan låne padelbat og bolde.':
       'The coaches set up matches, drills and fun games, and we plan it all around those who turn up, whatever their age and level. We are also happy to tell you about the teams starting on 10 February. You can borrow padel bats and balls.',
     'Står du allerede på interesselisten?': 'Already on the interest list?',
