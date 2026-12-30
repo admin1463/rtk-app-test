@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="684305d96d92">
+<meta name="rtk-version" content="73f166c0e212">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -327,8 +327,13 @@ html:not(.aaben) .efter{display:none!important}
  .pv-ah .pv-to{display:flex;flex-direction:column;gap:0}
  .pv-ah .pv-form{margin-top:18px}
  .pv-ah-dage,.pv-ah-komgaa{display:none}
- .pv-hero .knap.ah{display:block;text-align:center}
- .pv-hero .pv-ah-link{display:block;margin:14px 0 0;text-align:center}
+ /* På telefonen står knappen til åbent hus og linket til interesselisten lige under den lille overskrift og før "Padel hele året", så de er med på første skærmbillede (Lars 30. december 2026 kl. 8.11) */
+ .pv-hero .w{display:flex;flex-direction:column;align-items:flex-start}
+ .pv-hero .w>*{order:4}
+ .pv-hero .w>.kick{order:1}
+ .pv-hero .w>.knap.ah{order:2;align-self:stretch;display:block;text-align:center;margin-top:14px}
+ .pv-hero .w>.pv-ah-link{order:3;align-self:center;display:block;margin:12px 0 2px;text-align:center}
+ .pv-hero .w>.smaa{order:5}
  .pv-tilm .pv-to{display:flex;flex-direction:column;gap:0}
  .pv-tilm .pv-form{margin-top:8px}
  .pv-tilm .pv-form{order:2}
