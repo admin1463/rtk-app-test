@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="4fbb791a97d1">
+<meta name="rtk-version" content="9a7c12855272">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1300,8 +1300,9 @@ async function visAh() {
 // ---------- Besøg (Lars 31. december 2026 kl. 8.35 og 10.53): trafikken på rtkpadel.dk og mitrtk.dk/padel, hvor den kommer fra,
 // og tragten fra besøg til tilmelding. Motorens handling besoegStat (tal pr. dag, ingen persondata) og ah (tilmeldte til åbent hus).
 // Kun Styregruppen og Padel Team. Et besøg er en visning af siden, ikke en person: siden bruger ingen cookies.
+// Perioder (Lars 31. december kl. 11.39): i dag, 7, 14, 30, 60 og 90 dage.
 let bsDage = 14, bsData = null;
-const BS_PER = [[7, '7 dage'], [14, '14 dage'], [30, '30 dage'], [90, '90 dage']];
+const BS_PER = [[1, 'I dag'], [7, '7 dage'], [14, '14 dage'], [30, '30 dage'], [60, '60 dage'], [90, '90 dage']];
 const bsDag = (d) => new Date(d.getTime()).toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
 const bsKort = (k) => Number(k.slice(8, 10)) + '. ' + ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'][Number(k.slice(5, 7)) - 1];
 const bsPct = (n, af) => af ? Math.round(100 * n / af) + ' %' : '';
@@ -1332,13 +1333,13 @@ async function visBs(dage) {
   let h = '<p class="hint" style="margin:0 0 8px">&#128274; Kun Styregruppen og Padel Team. Tallene kommer fra rtkpadel.dk og mitrtk.dk/padel. Et besøg er en visning af siden, ikke en person, for siden bruger ingen cookies.</p>';
   h += '<div class="vl-chips">' + BS_PER.map((p) => '<button type="button" data-bsper="' + p[0] + '" aria-pressed="' + (bsDage === p[0]) + '">' + p[1] + '</button>').join('') + '</div>';
   h += '<div class="vl-tal"><div><b>' + besoeg + '</b><span>besøg</span></div><div><b>' + klik + '</b><span>trykkede på en knap</span></div><div><b>' + ahOk + '</b><span>til åbent hus</span></div><div><b>' + ilOk + '</b><span>på interesselisten</span></div></div>';
-  h += '<p class="ah-sum" style="margin:0 0 4px">I dag: <b>' + idag.visninger + '</b> besøg' + (igaar ? '. I går: <b>' + igaar.visninger + '</b>.' : '.') + ' Perioden er de seneste ' + bsDage + ' dage, ' + esc(bsKort(alle[0].dag)) + ' til ' + esc(bsKort(idag.dag)) + '.</p>';
-  // Besøg pr. dag
+  h += '<p class="ah-sum" style="margin:0 0 4px">' + (bsDage === 1 ? 'Tallene gælder kun i dag, ' + esc(bsKort(idag.dag)) + '.' : 'I dag: <b>' + idag.visninger + '</b> besøg. I går: <b>' + igaar.visninger + '</b>. Perioden er de seneste ' + bsDage + ' dage, ' + esc(bsKort(alle[0].dag)) + ' til ' + esc(bsKort(idag.dag)) + '.') + '</p>';
+  // Besøg pr. dag (ikke når kun i dag er valgt)
   const maks = Math.max(1, ...alle.map((x) => x.visninger));
-  h += '<div class="vl-bok"><div class="vl-bh"><b>Besøg pr. dag</b><span class="vl-m af">flest: ' + maks + '</span></div>';
-  h += '<div class="bs-dia" role="img" aria-label="Besøg pr. dag de seneste ' + bsDage + ' dage. Flest på én dag: ' + maks + '.">' + alle.map((x) => '<div title="' + esc(bsKort(x.dag) + ': ' + x.visninger + ' besøg' + (tilm(x) ? ', ' + tilm(x) + ' tilmeldt' : '')) + '">' + (tilm(x) ? '<i class="t"></i>' : '') + '<i style="height:' + Math.round(100 * x.visninger / maks) + '%"></i></div>').join('') + '</div>';
-  h += '<div class="bs-akse"><span>' + esc(bsKort(alle[0].dag)) + '</span><span>' + esc(bsKort(idag.dag)) + '</span></div>';
-  h += '<p class="bs-forkl"><i></i>Besøg<i class="t"></i>Dage, hvor nogen meldte sig til</p></div>';
+  if (bsDage > 1) h += '<div class="vl-bok"><div class="vl-bh"><b>Besøg pr. dag</b><span class="vl-m af">flest: ' + maks + '</span></div>';
+  if (bsDage > 1) h += '<div class="bs-dia" role="img" aria-label="Besøg pr. dag de seneste ' + bsDage + ' dage. Flest på én dag: ' + maks + '.">' + alle.map((x) => '<div title="' + esc(bsKort(x.dag) + ': ' + x.visninger + ' besøg' + (tilm(x) ? ', ' + tilm(x) + ' tilmeldt' : '')) + '">' + (tilm(x) ? '<i class="t"></i>' : '') + '<i style="height:' + Math.round(100 * x.visninger / maks) + '%"></i></div>').join('') + '</div>';
+  if (bsDage > 1) h += '<div class="bs-akse"><span>' + esc(bsKort(alle[0].dag)) + '</span><span>' + esc(bsKort(idag.dag)) + '</span></div>';
+  if (bsDage > 1) h += '<p class="bs-forkl"><i></i>Besøg<i class="t"></i>Dage, hvor nogen meldte sig til</p></div>';
   // Tragten
   h += '<div class="bs-to">';
   h += '<div class="vl-bok" data-bstragt="ah"><div class="vl-bh"><b>Åbent hus: fra besøg til tilmelding</b></div>' + bsRk('Besøg', besoeg, besoeg) + bsRk('Trykkede på en knap', klik, besoeg, false, bsPct(klik, besoeg)) + bsRk('Begyndte på skemaet', ahStart, besoeg, false, bsPct(ahStart, besoeg)) + bsRk('Meldte sig til', ahOk, besoeg, true, bsPct(ahOk, besoeg))
